@@ -13,7 +13,7 @@ class SekolahController extends Controller
      */
     public function index()
     {
-        //
+        return view('koor_sekolah.dashboard');
     }
 
     /**

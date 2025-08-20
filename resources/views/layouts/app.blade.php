@@ -1,36 +1,55 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    
+    <title>{{ config('app.name', 'Laravel') }} - @yield('title', 'Dashboard')</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ asset('assets/css/theme.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    @stack('styles')
+</head>
+<body class="bg-surface">
+    <main>
+        <!-- Top Strip -->
+        @include('layouts.partials.topstrip')
+        
+        <div id="main-wrapper" class="flex p-5 xl:pr-0">
+            <!-- Sidebar -->
+            @include('layouts.partials.sidebar')
+            
+            <div class="w-full page-wrapper xl:px-6 px-0">
+                <!-- Header -->
+                @include('layouts.partials.header')
+                
+                <!-- Main Content -->
+                <main class="h-full max-w-full">
+                    <div class="container full-container p-0 flex flex-col gap-6">
+                        @yield('content')
+                        
+                        <!-- Footer -->
+                        @include('layouts.partials.footer')
                     </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                </main>
+            </div>
         </div>
-    </body>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplebar/6.2.5/simplebar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@preline/dropdown@2.0.0/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@preline/overlay@2.0.0/index.js"></script>
+    <script src="{{ asset('assets/js/sidebarmenu.js') }}"></script>
+    
+    @stack('scripts')
+</body>
 </html>
