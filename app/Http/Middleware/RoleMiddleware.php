@@ -21,9 +21,11 @@ class RoleMiddleware
         }
 
         $user = Auth::user();
+        $allowedRoles = ['siswa', 'koordinator_ekskul', 'koordinator_sekolah'];
 
-        if (!in_array($user->role, $roles)) {
-            abort(403, 'Unauthorized access.');
+        if (!in_array($user->role, $allowedRoles)) {
+            abort('Unauthorized access.');
+            return redirect()->route('login');
         }
 
         return $next($request);
