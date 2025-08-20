@@ -11,12 +11,6 @@
         <div class="flex flex-col md:flex-row items-center gap-4 justify-center">
             <!-- Notification atau Info -->
             <div class="flex items-center gap-3">
-                @if(config('app.env') !== 'production')
-                    <span class="bg-yellow-500 text-black px-3 py-1 rounded-full text-xs font-semibold">
-                        {{ strtoupper(config('app.env')) }} MODE
-                    </span>
-                @endif
-                
                 <!-- Welcome Message -->
                 <h4 class="text-sm font-normal text-white uppercase font-semibold bg-[linear-gradient(90deg,_#FFFFFF_0%,_#8D70F8_100%)] [-webkit-background-clip:text] [background-clip:text] [-webkit-text-fill-color:transparent]">
                     Welcome back, {{ Auth::user()->name ?? 'Guest' }}!
