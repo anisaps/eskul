@@ -21,7 +21,7 @@ class RoleMiddleware
         }
 
         $user = Auth::user();
-        $allowedRoles = ['siswa', 'koordinator_ekskul', 'koordinator_sekolah'];
+        $allowedRoles = ['siswa', 'koordinator_ekskul', 'koordinator_sekolah','bendahara'];
 
         if (!in_array($user->role, $allowedRoles)) {
             abort('Unauthorized access.');

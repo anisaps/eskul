@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             DemoKasSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }
